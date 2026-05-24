@@ -190,7 +190,7 @@ export default function InputForm() {
       <footer className="text-center text-faded text-xs">
         Open source · BYOK · No tracking ·{" "}
         <a
-          href="https://github.com"
+          href="https://github.com/mzthzw/chaos-engine"
           target="_blank"
           rel="noopener noreferrer"
           className="underline hover:text-parchment"
