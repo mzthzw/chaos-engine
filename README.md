@@ -31,15 +31,7 @@ npm run dev
 
 Open <http://localhost:3000>.
 
----
-
-## Deploy on Vercel
-
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FYOUR-FORK%2Fchaos-engine&env=ANTHROPIC_API_KEY&envDescription=Anthropic%20API%20key%20%E2%80%94%20optional%20if%20your%20deploy%20will%20accept%20user-supplied%20keys%20instead.)
-
-(Update the URL above to your fork before publishing.)
-
-You can deploy without setting `ANTHROPIC_API_KEY` on the server — the landing page accepts a user-supplied key stored only in the browser's `localStorage`.
+You can run without setting `ANTHROPIC_API_KEY` on the server — the landing page accepts a user-supplied key stored only in the browser's `localStorage`.
 
 ---
 
