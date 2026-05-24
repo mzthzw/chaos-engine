@@ -9,7 +9,7 @@ export type StoredCreds = {
 };
 
 function isProvider(v: string | null): v is Provider {
-  return v === "anthropic" || v === "kimi";
+  return v === "anthropic" || v === "openai" || v === "gemini" || v === "kimi";
 }
 
 export function getStoredCreds(): StoredCreds {

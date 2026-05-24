@@ -11,6 +11,20 @@ import { saveSession } from "@/lib/sessionStore";
 import type { Provider } from "@/lib/llm";
 import type { Mode } from "@/lib/types";
 
+const PROVIDER_HINTS: Record<Provider, string> = {
+  anthropic: "Default model: claude-sonnet-4-6. Key starts with sk-ant-.",
+  openai: "Default model: gpt-4o. Key starts with sk-.",
+  gemini: "Default model: gemini-2.5-pro (Google AI Studio). Key starts with AIza.",
+  kimi: "Default model: kimi-k2-0905-preview (Moonshot, OpenAI-compatible). Key starts with sk-.",
+};
+
+const PROVIDER_PLACEHOLDERS: Record<Provider, string> = {
+  anthropic: "sk-ant-…",
+  openai: "sk-…",
+  gemini: "AIza…",
+  kimi: "sk-…",
+};
+
 export default function InputForm() {
   const router = useRouter();
   const [input, setInput] = useState("");
@@ -102,31 +116,31 @@ export default function InputForm() {
             <div className="flex flex-col gap-2">
               <div className="font-pixel text-[0.7rem] text-leather">PROVIDER</div>
               <div className="grid grid-cols-2 gap-2">
-                <button
-                  type="button"
-                  onClick={() => persistProvider("anthropic")}
-                  className={`pixel-btn ${provider === "anthropic" ? "pixel-btn-primary" : ""}`}
-                >
-                  [ ANTHROPIC ]
-                </button>
-                <button
-                  type="button"
-                  onClick={() => persistProvider("kimi")}
-                  className={`pixel-btn ${provider === "kimi" ? "pixel-btn-primary" : ""}`}
-                >
-                  [ KIMI ]
-                </button>
+                {(
+                  [
+                    ["anthropic", "ANTHROPIC"],
+                    ["openai", "OPENAI"],
+                    ["gemini", "GEMINI"],
+                    ["kimi", "KIMI"],
+                  ] as const
+                ).map(([id, label]) => (
+                  <button
+                    key={id}
+                    type="button"
+                    onClick={() => persistProvider(id)}
+                    className={`pixel-btn pixel-btn-sm ${provider === id ? "pixel-btn-primary" : ""}`}
+                    aria-pressed={provider === id}
+                  >
+                    [ {label} ]
+                  </button>
+                ))}
               </div>
-              <p className="text-faded text-xs">
-                {provider === "anthropic"
-                  ? "Default model: claude-sonnet-4-6. Key starts with sk-ant-."
-                  : "Default model: kimi-k2-0905-preview (Moonshot, OpenAI-compatible). Key starts with sk-."}
-              </p>
+              <p className="text-faded text-xs">{PROVIDER_HINTS[provider]}</p>
             </div>
             <input
               type="password"
               className="pixel-input"
-              placeholder={provider === "anthropic" ? "sk-ant-…" : "sk-…"}
+              placeholder={PROVIDER_PLACEHOLDERS[provider]}
               value={apiKey}
               onChange={(e) => persistKey(e.target.value.trim())}
               autoComplete="off"

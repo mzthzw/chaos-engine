@@ -37,15 +37,17 @@ You can run without setting `ANTHROPIC_API_KEY` on the server — the landing pa
 
 ## BYOK (Bring Your Own Key) — Anthropic or Kimi
 
-Two providers are supported. Pick one per request:
+Four providers are supported. Pick one per request:
 
-- **Anthropic** — default. Model: `claude-sonnet-4-6`. Env var: `ANTHROPIC_API_KEY`.
+- **Anthropic Claude** — default. Model: `claude-sonnet-4-6`. Env var: `ANTHROPIC_API_KEY`.
+- **OpenAI** — Model: `gpt-4o`. Env var: `OPENAI_API_KEY`.
+- **Google Gemini** — OpenAI-compatible endpoint (`https://generativelanguage.googleapis.com/v1beta/openai`). Model: `gemini-2.5-pro`. Env var: `GEMINI_API_KEY` (or `GOOGLE_API_KEY`).
 - **Moonshot / Kimi** — OpenAI-compatible (`https://api.moonshot.ai/v1`). Model: `kimi-k2-0905-preview`. Env var: `MOONSHOT_API_KEY` (or `KIMI_API_KEY`).
 
 Two-tier resolution:
 
-1. **Server-side env var** — used if set. If both are set, set `LLM_PROVIDER=anthropic|kimi` to pick.
-2. **Client UI input** — if no server key is set, the landing page exposes a provider toggle + key field. Both are stored in browser `localStorage` and sent as `x-chaos-key` + `x-llm-provider` headers. Keys are never logged, never persisted server-side, never sent anywhere except `api.anthropic.com` or `api.moonshot.ai`.
+1. **Server-side env var** — used if set. If multiple are set, fallback order is `anthropic → openai → gemini → kimi`. Override with `LLM_PROVIDER=anthropic|openai|gemini|kimi`.
+2. **Client UI input** — if no server key is set, the landing page exposes a provider toggle + key field. Both are stored in browser `localStorage` and sent as `x-chaos-key` + `x-llm-provider` headers. Keys are never logged, never persisted server-side, and only ever sent to the chosen provider's official endpoint.
 
 The server-side resolver in `lib/llm.ts` checks the headers first, then falls back to env vars.
 
@@ -55,9 +57,9 @@ The server-side resolver in `lib/llm.ts` checks the headers first, then falls ba
 
 - **Next.js (App Router)** with TypeScript
 - **Tailwind CSS v4**
-- **Anthropic SDK** + **OpenAI SDK** (for Moonshot/Kimi via OpenAI-compatible API), streaming on chat and report endpoints
+- **Anthropic SDK** for Claude, **OpenAI SDK** for OpenAI / Gemini / Moonshot (all reachable via the OpenAI Chat Completions wire format). Streaming on chat and report endpoints.
 - **No DB.** All session state lives in React + `sessionStorage`. Each new idea is a clean slate.
-- **No tracking.** No analytics, no third-party calls except `api.anthropic.com`.
+- **No tracking.** No analytics, no third-party calls except the chosen provider's API.
 
 ### Project layout
 
